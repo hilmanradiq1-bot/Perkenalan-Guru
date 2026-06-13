@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perkenalan Guru SMPN 176 Jakarta</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Animasi kustom saat tombol ditekan */
+        .perkenalan-aktif {
+            animation: popScale 0.6s ease-in-out forwards;
+            border-color: #3b82f6;
+        }
+        @keyframes popScale {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); rotate: 2deg; }
+            100% { transform: scale(1.05); rotate: 0deg; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-6 font-sans">
+
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl p-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Profil & Perkenalan Guru</h1>
+        <p class="text-gray-500 mb-8">SMPN 176 Jakarta</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            
+            <div id="card-ayi" class="bg-gray-50 rounded-xl p-4 border-2 border-transparent transition-all duration-300 shadow-sm">
+                <div class="w-24 h-24 bg-pink-200 text-pink-600 rounded-full mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-inner">👩‍🏫</div>
+                <h3 class="font-bold text-gray-700 text-sm h-12 flex items-center justify-center">Ibu Ayi Qur'ani, S.S</h3>
+            </div>
+
+            <div id="card-nurul" class="bg-gray-50 rounded-xl p-4 border-2 border-transparent transition-all duration-300 shadow-sm">
+                <div class="w-24 h-24 bg-pink-200 text-pink-600 rounded-full mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-inner">👩‍🏫</div>
+                <h3 class="font-bold text-gray-700 text-sm h-12 flex items-center justify-center">Ibu Nurul Abidah, S.Pd</h3>
+            </div>
+
+            <div id="card-affiet" class="bg-gray-50 rounded-xl p-4 border-2 border-transparent transition-all duration-300 shadow-sm">
+                <div class="w-24 h-24 bg-blue-200 text-blue-600 rounded-full mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-inner">👨‍🏫</div>
+                <h3 class="font-bold text-gray-700 text-sm h-12 flex items-center justify-center">Pak Affiet Kulona Pacitani, S</h3>
+            </div>
+
+            <div id="card-selamat" class="bg-gray-50 rounded-xl p-4 border-2 border-transparent transition-all duration-300 shadow-sm">
+                <div class="w-24 h-24 bg-blue-200 text-blue-600 rounded-full mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-inner">👨‍💼</div>
+                <h3 class="font-bold text-gray-700 text-sm h-12 flex items-center justify-center">Pak Selamat S.Pd</h3>
+            </div>
+
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 min-h-[100px] flex items-center justify-center mb-8">
+            <p id="teks-perkenalan" class="text-lg text-gray-700 italic">Silakan klik tombol di bawah untuk berkenalan dengan guru.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 justify-center">
+            <button onclick="kenaliGuru('ayi', 'Assalamualaikum nama Ibu adalah Ayi Qur\'ani, bisa di panggil Ibu Ayi. Ibu mengajar mata pelajaran Bahasa Indonesia di SMPN 176 Jakarta')" class="bg-pink-500 hover:bg-pink-600 text-white font-medium py-2.5 px-5 rounded-lg shadow transition cursor-pointer text-sm">Kenali Ibu Ayi</button>
+            <button onclick="kenaliGuru('nurul', 'Assalamualaikum nama ibu adalah Nurul Abidah, bisa di panggil Ibu Nurul. Ibu mengajar mata pelajaran Matematika di SMPN 176 Jakarta')" class="bg-pink-500 hover:bg-pink-600 text-white font-medium py-2.5 px-5 rounded-lg shadow transition cursor-pointer text-sm">Kenali Ibu Nurul</button>
+            <button onclick="kenaliGuru('affiet', 'Assalamualaikum nama Bapak adalah Affiet Kulona Pacitani, S, bisa di panggil Pak Affiet. Bapak mengajar mata pelajaran PJOK di SMPN 176 Jakarta')" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-lg shadow transition cursor-pointer text-sm">Kenali Pak Affiet</button>
+            <button onclick="kenaliGuru('selamat', 'Halo nama Bapak adalah Selamat, bisa di panggil Pak Selamat. Bapak menjadi Tata Usaha di SMPN 176 Jakarta')" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-lg shadow transition cursor-pointer text-sm">Kenali Pak Selamat</button>
+        </div>
+
+    </div>
+
+    <script>
+        function kenaliGuru(idGuru, teks) {
+            // Reset semua animasi dan gaya kartu terlebih dahulu
+            document.querySelectorAll('[id^="card-"]').forEach(card => {
+                card.classList.remove('perkenalan-aktif');
+            });
+
+            // Ubah teks narasi perkenalan
+            document.getElementById('teks-perkenalan').innerText = teks;
+
+            // Tambahkan animasi ke kartu guru yang dipilih
+            const kartuAktif = document.getElementById(`card-${idGuru}`);
+            if (kartuAktif) {
+                kartuAktif.classList.add('perkenalan-aktif');
+            }
+        }
+    </script>
+
+</body>
+</html>
